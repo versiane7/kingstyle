@@ -1,0 +1,28 @@
+KING STYLE — MODA MASCULINA
+===========================
+
+Site da King Style (Arinos - MG), feito em Next.js 16 + TypeScript, com
+animações em GSAP/ScrollTrigger e rolagem suave (Lenis).
+
+Seções: abertura, hero (a foto viaja até o manifesto com a rolagem),
+manifesto, coleção, calçados (trilho horizontal), lookbook, o padrão King,
+feed do Instagram, a loja e rodapé.
+
+
+COMO RODAR
+1. Abra o terminal nesta pasta.
+2. Só na primeira vez:   npm install
+3. Depois:               npm run dev
+4. Abra no navegador:    http://localhost:3000
+
+Versão final (mais rápida):  npm run build  e depois  npm start
+
+
+ONDE EDITAR
+- Textos, links, categorias e fotos: src/data/site.ts
+- WhatsApp da loja: em src/data/site.ts preencha  whatsapp: "55DDDNUMERO"
+  (só números). Enquanto estiver vazio, os botões de pedido abrem o
+  Direct do Instagram. O "Grupo VIP" já usa o link do grupo da bio.
+- Cores e fontes: src/styles/base.css
+- Fotos: public/images/photos (editoriais, Unsplash) e
+  public/images/ig (posts reais do @king_style038)

@@ -1,0 +1,250 @@
+/* ─────────────────────────────────────────────────────────────
+   CALÇADOS — trilho horizontal
+   ───────────────────────────────────────────────────────────── */
+.snk {
+  position: relative;
+  background:
+    radial-gradient(50% 60% at 20% 50%, rgba(201, 164, 92, 0.06), transparent 70%),
+    var(--bg-2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.snk__pin {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  overflow: hidden;
+}
+
+.snk__head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--gutter);
+  z-index: 1;
+  display: grid;
+  align-content: center;
+  gap: 22px;
+  width: min(34vw, 520px);
+}
+
+.snk__track {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: clamp(28px, 3vw, 56px);
+  height: 100%;
+  width: max-content;
+  padding: calc(var(--header-h) + 10px) var(--gutter) 40px calc(var(--gutter) + min(38vw, 580px));
+  will-change: transform;
+}
+
+.snk__panel {
+  position: relative;
+  flex: none;
+  height: 66svh;
+}
+
+/* ritmo editorial: formatos e alturas diferentes */
+.snk__panel--1 {
+  aspect-ratio: 16 / 10;
+  align-self: flex-end;
+  margin-bottom: 8svh;
+}
+.snk__panel--2 {
+  aspect-ratio: 2 / 3;
+  height: 72svh;
+  align-self: flex-start;
+  margin-top: calc(var(--header-h) - 20px);
+}
+.snk__panel--3 {
+  aspect-ratio: 1;
+  height: 58svh;
+}
+.snk__panel--4 {
+  aspect-ratio: 3 / 4;
+  height: 70svh;
+  align-self: flex-end;
+  margin-bottom: 5svh;
+}
+
+.snk__media {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-3);
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+}
+
+.snk__par {
+  position: absolute;
+  inset: 0 -9%;
+}
+
+.snk__par img {
+  object-fit: cover;
+}
+
+.snk__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent 40%);
+  pointer-events: none;
+}
+
+/* legenda em vidro, apoiada no canto da foto */
+.snk__cap {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 14px;
+  max-width: calc(100% - 32px);
+  padding: 14px 18px;
+  border-radius: 16px;
+}
+
+.snk__num {
+  grid-row: span 2;
+  align-self: center;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--gold);
+}
+
+.snk__t {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.snk__d {
+  font-size: 13px;
+  color: var(--ink-2);
+  opacity: 0.8;
+}
+
+.snk__end {
+  flex: none;
+  display: grid;
+  gap: 28px;
+  justify-items: start;
+  width: min(30vw, 440px);
+  padding-left: 2vw;
+}
+
+.snk__end-t {
+  font-size: clamp(36px, 3.6vw, 64px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.snk__bar {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 26px;
+  z-index: 3;
+  height: 1px;
+  background: var(--line);
+}
+
+.snk__bar i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* ── celular: carrossel nativo ── */
+@media (max-width: 900px) {
+  .snk {
+    padding: 84px 0 64px;
+  }
+
+  .snk__pin {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .snk__head {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    padding: 0 var(--gutter);
+    margin-bottom: 36px;
+  }
+
+  .snk__track {
+    width: auto;
+    height: auto;
+    align-items: stretch;
+    gap: 12px;
+    padding: 0 var(--gutter) 6px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+
+  .snk__track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .snk__panel,
+  .snk__panel--1,
+  .snk__panel--2,
+  .snk__panel--3,
+  .snk__panel--4 {
+    width: 80vw;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    margin: 0;
+    align-self: stretch;
+    scroll-snap-align: start;
+  }
+
+  .snk__par {
+    inset: 0;
+  }
+
+  .snk__cap {
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    max-width: none;
+    padding: 12px 14px;
+  }
+
+  .snk__end {
+    width: 72vw;
+    padding: 0 8px;
+    align-content: center;
+    scroll-snap-align: start;
+  }
+
+  .snk__end-t {
+    font-size: 40px;
+  }
+
+  .snk__bar {
+    display: none;
+  }
+}
